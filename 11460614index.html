@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>筆觸之間｜線上微型作品展</title>
+  <style>
+    /* 1. 修正：將減號改為星號 * */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #F4F1EA; /* 畫紙米白底色 */
+      color: #1E242B;            /* 炭筆深灰文字 */
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.75;
+    }
+
+    /* 主視覺區 */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 62vh;
+      min-height: 400px;
+      max-height: 640px;
+      overflow: hidden;
+      background-color: #1E242B;
+    }
+
+    .hero-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.8;
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 32px;
+      right: 40px;
+      background-color: #C83E3B;
+      color: #FFFFFF;
+      padding: 8px 18px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      transform: rotate(3deg);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .hero-title-box {
+      position: absolute;
+      bottom: 48px;
+      left: 48px;
+      color: #FFFFFF;
+      background: rgba(30, 36, 43, 0.85);
+      backdrop-filter: blur(4px);
+      padding: 24px 36px;
+      border-left: 5px solid #C83E3B;
+    }
+
+    .hero-title-box h1 {
+      font-size: 32px;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .hero-title-box p {
+      font-size: 15px;
+      color: #EAE4D7;
+      letter-spacing: 1px;
+    }
+
+    /* 作品陳列區 */
+    .gallery-section {
+      max-width: 1140px;
+      margin: 80px auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      letter-spacing: 1px;
+      margin-bottom: 36px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #1E242B;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid #DCD7CC;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #1D4E89;
+      box-shadow: 0 12px 24px rgba(30, 36, 43, 0.08);
+    }
+
+    /* 優化：改用 contain 完整保留畫作構圖，不被裁切 */
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #EAE4D7;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .card-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .tag {
+      align-self: flex-start;
+      background-color: #1D4E89;
+      color: #FFFFFF;
+      font-size: 12px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #4A5568;
+      text-align: justify;
+    }
+
+    /* 策展理念區 */
+    .about-section {
+      max-width: 1140px;
+      margin: 80px auto;
+      padding: 48px;
+      background-color: #EAE4D7;
+      display: flex;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .about-col {
+      flex: 1;
+    }
+
+    .about-col h2 {
+      font-size: 22px;
+      margin-bottom: 16px;
+      color: #1D4E89;
+    }
+
+    .about-col p {
+      text-align: justify;
+    }
+
+    .creator-box {
+      border-left: 2px solid #C83E3B;
+      padding-left: 32px;
+    }
+
+    /* 頁尾 */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: #6B7280;
+      border-top: 1px solid #DCD7CC;
+    }
+
+    /* 響應式斷點 (平板與手機) */
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-section {
+        flex-direction: column;
+        padding: 32px 24px;
+      }
+      .creator-box {
+        border-left: none;
+        border-top: 2px solid #C83E3B;
+        padding-left: 0;
+        padding-top: 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-title-box {
+        left: 20px;
+        right: 20px;
+        bottom: 24px;
+        padding: 18px 24px;
+      }
+      .hero-title-box h1 {
+        font-size: 24px;
+      }
+      .hero-badge {
+        top: 16px;
+        right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <img src="123.jpg" alt="暮色港灣主視覺" class="hero-bg">
+    <span class="hero-badge">ONLINE EXHIBITION 2026</span>
+    <div class="hero-title-box">
+      <h1>猜猜的線上作品展</h1>
+      <p>素描以及壓克力作品</p>
+    </div>
+  </header>
+
+  <section class="gallery-section">
+    <h2 class="section-title">展品陳列｜Selected Works</h2>
+    
+    <div class="gallery-grid">
+      <article class="card">
+        <div class="card-img-wrap">
+          <img src="789.jpg" alt="微笑面具下的獨白">
+        </div>
+        <span class="tag">鉛筆素描</span>
+        <h3>《微笑面具下的獨白》</h3>
+        <p>以粗獷的排線與深沉明暗對比，捕捉角色複雜而戲劇化的神情。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap">
+          <img src="101112.jpg" alt="枯流之瞬">
+        </div>
+        <span class="tag">快斷水的原子筆</span>
+        <h3>《枯流之瞬》</h3>
+        <p>快斷水的原子筆在紙面上留下乾涸、摩擦與掙扎的質地，宛如時間刻劃的褶皺。眼眶周圍層疊交錯的線條，既是疲倦的刻痕，也是清醒的注視，在墨水將盡的筆觸中凝結靈魂最本真的回望。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap">
+          <img src="456.jpg" alt="靈魂引路人">
+        </div>
+        <span class="tag">複合素描</span>
+        <h3>《靈魂引路人》</h3>
+        <p>以塔羅牌「隱士」為創作核心，透過提燈者象徵在迷霧中追尋真理與自我覺察的過程。藉由光與暗、力量與智慧的對比，呈現人如何在內心深處找到那道指引前行的靈魂之光。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap">
+          <img src="131415.jpg" alt="晴空下的紅拱橋">
+        </div>
+        <span class="tag">壓克力</span>
+        <h3>《晴空下的紅拱橋》</h3>
+        <p>飽滿的朱紅橋身橫跨碧綠河面，筆觸捕捉了陽光下水波與雲朵的律動。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap">
+          <img src="161718.jpg" alt="午後窗畔">
+        </div>
+        <span class="tag">壓克力</span>
+        <h3>《午後窗畔》</h3>
+        <p>溫暖的光線灑落窗台，記錄貓咪好奇湊近盆栽花朵的靜謐瞬間。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap">
+          <img src="123.jpg" alt="落日留給畫布的溫度">
+        </div>
+        <span class="tag">壓克力</span>
+        <h3>《落日留給畫布的溫度》</h3>
+        <p>落筆時淡水天空明亮高遠，專注堆疊水波細節；待修完最後一筆抬頭，白晝已悄然退場，漫天晚霞將整條淡水河染得金黃滾燙，成為一幅被時間與自然共同完成的作品。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="about-col">
+      <h2>策展論述｜Curatorial Concept</h2>
+      <p>
+        本次線上微型展精選六件橫跨鉛筆素描、原子筆速寫與壓克力彩的個人創作。展覽以「對比」為軸線：前三件單色作品專注於線條的疏密、明暗張力與超現實符號的敘事；後三件壓克力則轉向戶外與日常光影，透過厚塗筆觸捕捉紅橋、港灣暮色與午後貓咪的溫度。
+      </p>
+    </div>
+
+    <div class="about-col creator-box">
+      <h2>關於創作者｜Artist Profile</h2>
+      <p><strong>猜猜</strong>｜繪畫創作者 × 塔羅占卜師</p>
+      <p>
+        擅長以鉛筆、原子筆與壓克力捕捉光影與內在情感，作品常融合神祕學與塔羅意象。除了視覺創作，也提供塔羅牌占卜服務，陪你在迷惘時釐清方向、尋找屬於自己的靈魂之光！（頁面最底下附有簡易塔羅抽牌連結，歡迎體驗 ✨）
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 筆觸之間｜猜猜的線上微型作品展</p>
+    <p style="margin-top: 8px;">
+      <a href="https://guess945.rerewa945.workers.dev/" target="_blank" rel="noopener noreferrer" style="color: #1D4E89; font-weight: bold; text-decoration: none;">
+        ✦ 猜猜塔羅占卜 ↗
+      </a>
+    </p>
+  </footer>
